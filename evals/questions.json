@@ -1,0 +1,86 @@
+[
+  {
+    "expect_contains": [
+      "30",
+      "refund"
+    ],
+    "expect_tools": [
+      "search_knowledge_base"
+    ],
+    "id": "policy-refund",
+    "message": "What is your refund policy?"
+  },
+  {
+    "expect_contains": [
+      "business days"
+    ],
+    "expect_tools": [
+      "search_knowledge_base"
+    ],
+    "id": "policy-shipping",
+    "message": "How long does standard delivery take and what does it cost?"
+  },
+  {
+    "expect_contains": [
+      "SHIPPED"
+    ],
+    "expect_tools": [
+      "lookup_order"
+    ],
+    "id": "order-status",
+    "message": "Where is my order ORD-10035?"
+  },
+  {
+    "expect_contains": [
+      "eligible"
+    ],
+    "expect_tools": [
+      "check_refund_eligibility"
+    ],
+    "id": "refund-eligible",
+    "message": "Can I return order ORD-10021 for a refund?"
+  },
+  {
+    "expect_contains": [
+      "30",
+      "window"
+    ],
+    "expect_tools": [
+      "check_refund_eligibility"
+    ],
+    "id": "refund-expired",
+    "message": "I want a refund for order ORD-09987"
+  },
+  {
+    "expect_contains": [
+      "cable"
+    ],
+    "expect_tools": [
+      "search_knowledge_base"
+    ],
+    "id": "troubleshoot",
+    "message": "My earbuds won't charge, what should I do?"
+  },
+  {
+    "expect_contains": [
+      "1",
+      "year",
+      "warranty"
+    ],
+    "expect_tools": [
+      "search_knowledge_base"
+    ],
+    "id": "warranty",
+    "message": "How long is the warranty on electronics?"
+  },
+  {
+    "expect_contains": [
+      "specialist"
+    ],
+    "expect_tools": [
+      "create_support_ticket"
+    ],
+    "id": "handoff",
+    "message": "This is not helping, I want to talk to a human. My email is atul@example.com"
+  }
+]
