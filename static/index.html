@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentDesk — NovaKart AI Support</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #0f1220; color: #e8eaf2; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+  h1 { font-size: 22px; } .sub { color: #9aa3c0; font-size: 14px; margin-bottom: 16px; }
+  #log { display: flex; flex-direction: column; gap: 10px; min-height: 50vh; }
+  .msg { padding: 10px 14px; border-radius: 14px; max-width: 85%; white-space: pre-wrap; line-height: 1.45; }
+  .user { background: #3b5bff; align-self: flex-end; }
+  .bot { background: #1c2138; align-self: flex-start; }
+  .tools { font-size: 11px; color: #7ee2a8; margin-top: 6px; }
+  form { display: flex; gap: 8px; margin-top: 16px; }
+  input { flex: 1; padding: 12px; border-radius: 10px; border: 1px solid #333a5e; background: #161a2e; color: inherit; }
+  button { padding: 12px 18px; border: 0; border-radius: 10px; background: #3b5bff; color: #fff; cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .chip { font-size: 12px; padding: 6px 10px; border: 1px solid #333a5e; border-radius: 999px; cursor: pointer; background: none; color: #c6cbe0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AgentDesk · NovaKart AI Support</h1>
+  <div class="sub">Agentic support copilot — RAG over help-centre docs, order lookup, refund checks, human handoff. Built with LangGraph + FastAPI.</div>
+  <div class="chips">
+    <button class="chip">What is your refund policy?</button>
+    <button class="chip">Where is my order ORD-10035?</button>
+    <button class="chip">Can I return order ORD-10021?</button>
+    <button class="chip">My earbuds won't charge</button>
+    <button class="chip">I want to talk to a human</button>
+  </div>
+  <div id="log"></div>
+  <form id="f"><input id="m" placeholder="Ask about orders, refunds, warranty…" autocomplete="off"><button>Send</button></form>
+</div>
+<script>
+const log = document.getElementById('log'), form = document.getElementById('f'), input = document.getElementById('m');
+let thread = null;
+function add(text, cls, tools) {
+  const d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text;
+  if (tools && tools.length) { const t = document.createElement('div'); t.className = 'tools'; t.textContent = 'tools: ' + tools.join(', '); d.appendChild(t); }
+  log.appendChild(d); window.scrollTo(0, document.body.scrollHeight);
+}
+async function send(text) {
+  add(text, 'user');
+  const r = await fetch('/chat', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({message: text, thread_id: thread})});
+  const data = await r.json(); thread = data.thread_id;
+  add(data.reply, 'bot', data.tools_used);
+}
+form.onsubmit = e => { e.preventDefault(); const v = input.value.trim(); if (v) { input.value = ''; send(v); } };
+document.querySelectorAll('.chip').forEach(c => c.onclick = () => send(c.textContent));
+add("Hi! I'm AgentDesk, NovaKart's AI support agent. Ask me about an order, refunds, shipping or troubleshooting — try order ORD-10035.", 'bot');
+</script>
+</body>
+</html>
